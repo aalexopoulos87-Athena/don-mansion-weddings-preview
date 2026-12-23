@@ -71,7 +71,7 @@ dl{margin-top:26px}dl div{display:grid;grid-template-columns:90px 1fr;gap:16px;p
 @media(hover:hover){
  .gift:hover,.gift:focus-visible{transform:translateY(-10px)}
  .gift:hover .gift-card,.gift:focus-visible .gift-card{transform:translateY(-12%);background-position:0 0,100% 100%}
- .gift:hover .gift-card img,.gift:focus-visible .gift-card img{transform:scale(1.06)}
+ .gift:hover .gift-card img,.gift:focus-visible .gift-card img{transform:none}
  .gift:hover .ribbon,.gift:focus-visible .ribbon{transform:scaleY(0);opacity:.0}
  .gift:hover .seal,.gift:focus-visible .seal{transform:translateY(8px) rotate(25deg) scale(.9);opacity:.0}
  .gift:hover .open:after,.gift:focus-visible .open:after{transform:scaleX(1)}
@@ -147,3 +147,59 @@ body.lock{overflow:hidden}
 .gifts.four{grid-template-columns:1fr}.gifts.four .gift,.gifts.four .gift:nth-child(n){max-width:360px;width:100%;margin:0 auto}.strip img{height:260px}.two{grid-template-columns:1fr}.dtop,.dbody{padding-inline:20px}
 .mbar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:35;padding:8px 12px;background:var(--paper);border-top:1px solid var(--line)}.mbar .btn,.mbar button{width:100%;min-height:49px;border:0;background:var(--ink);color:var(--paper);font-size:.66rem;letter-spacing:.26em;text-transform:uppercase}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}*{transition:none!important}}
+
+/* ===== v3 video framing (mobile-first uncropped widescreen) ===== */
+/* Desktop: match 16:9 hero & interlude and 64:27 real estate film without aggressive crop */
+.hero{height:min(100svh,56.25vw);min-height:540px}
+.hmedia{position:absolute;inset:0;overflow:hidden;background:#0e0c0a}
+.hmedia>video,.hmedia>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dhero .hmedia>video{opacity:0;transition:opacity 1s}
+.dhero .hmedia>video.live{opacity:1}
+.film{max-width:1040px}
+.film video{width:100%;height:auto;aspect-ratio:64/27;object-fit:contain;background:#171310}
+.interlude{height:min(76vh,56.25vw);min-height:420px}
+.interlude video{width:100%;height:100%;object-fit:cover}
+/* Invitation cards: full 16:9 wedding scene visible above the envelope pocket, seal clear of title */
+.gift{aspect-ratio:4/5.05}
+.gift-card{left:6%;right:6%;top:4.5%;bottom:auto;padding:8px}
+.gift-card .ph{position:relative;width:100%;height:auto;aspect-ratio:16/9;overflow:hidden;background:#171310}
+.gift-card img,.gift-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .8s}
+.pocket-wrap{height:54%}
+.pocket{clip-path:polygon(0 0,50% 18%,100% 0,100% 100%,0 100%);padding:0 7% 6%}
+.seal{bottom:calc(44.5% - 17px)}
+.gifts.four .gift,.gifts.four .gift:nth-child(n){aspect-ratio:4/5.8}
+.gifts.four .pocket-wrap{height:56%}
+.gifts.four .seal{bottom:calc(46% - 17px)}
+
+@media(max-width:900px){
+  /* Mobile & portrait tablet: show full 16:9 hero film uncropped above editorial copy */
+  .top:not(.solid){background:#171310}
+  .hero{height:auto;min-height:0;padding:88px 0 0;display:flex;flex-direction:column;background:#171310}
+  .hero:after{display:none}
+  .hmedia{position:relative;inset:auto;width:100%;aspect-ratio:16/9;flex-shrink:0;background:#0e0c0a}
+  .hmedia>video,.hmedia>img{object-fit:contain}
+  .hcopy{position:relative;left:auto;right:auto;bottom:auto;padding:28px 24px 62px;text-shadow:none;background:linear-gradient(180deg,#171310 0%,#1d1814 100%)}
+  .hero .pause{bottom:14px;left:24px;right:auto}
+  .hero .vtag{right:24px;bottom:16px}
+  /* Aerial interlude: full 16:9 landscape frame on portrait screens */
+  .interlude{height:auto;min-height:0;aspect-ratio:16/9;background:#171310}
+  .interlude video{object-fit:contain}
+  .interlude q{font-size:clamp(1.35rem,4.8vw,2.2rem);padding:0 20px 18px}
+  .interlude .vtag{right:10px;bottom:8px;font-size:.46rem}
+  .gifts.four .gift,.gifts.four .gift:nth-child(n){aspect-ratio:4/5.05}
+}
+@media(max-width:700px){
+  .hero{padding-top:68px}
+  .hcopy{padding:24px 20px 58px}
+  .hero h1{font-size:2.3rem}
+  .hero .pause{left:20px;bottom:12px}
+  .hero .vtag{right:16px;bottom:14px}
+  .film{padding:0 12px;margin-top:52px}
+  .gifts.four .gift,.gifts.four .gift:nth-child(n){max-width:390px;width:100%;margin:0 auto;aspect-ratio:4/5.05}
+  .gifts.four .pocket-wrap{height:54%}
+  .gifts.four .seal{bottom:calc(44.5% - 17px)}
+}
+@media(max-width:560px){
+  .gifts{padding:0 14px;gap:28px}
+  .gifts .gift,.gifts .gift:nth-child(5){max-width:390px;aspect-ratio:4/5.05}
+}
